@@ -43,6 +43,9 @@ While the proprietary math is hidden, the engine is built upon rigorous, real-wo
 
 ## 🔒 Full-Fledged Premium Features (Private)
 The unrestricted premium version of the software is actively utilized for utility-scale project modeling. Its full capabilities include:
+* **Interactive Pareto Trade-Off Frontier (Phase 1):** Interactive 2D scatter surface plotting System LCOE (€/MWh) vs System Embodied Carbon (kgCO2e/kWp) with TOPSIS-weighted bubble scaling. Clicking any data point instantly focuses the Deep-Dive Analytics on that panel.
+* **Inverter Database & BOS Configurator:** Real-world inverter dataset (Sungrow, SMA, Huawei, SolarEdge) with dynamic DC/AC ratio clipping, BOS racking/cabling carbon accounting, and Year 15 inverter replacement CAPEX modeling (-10% EoL credit).
+* **SQLite Simulation History & Comparison:** Local, privacy-first SQLite repository (`sim_history.db`) logging simulation runs with a dedicated side-by-side comparative dashboard evaluating inputs, winning panels, carbon footprints, and financial metrics.
 * **Dynamic Bifacial Albedo Physics:** Real-time calculation of rear-side energy gain based on ground reflectance factors, panel view angles, and bifaciality coefficients.
 * **Unrestricted MCDA Modeling:** Full access to the TOPSIS mathematical matrix, allowing for cost-biased (LCOE) or efficiency-biased (Space Constrained) procurement ranking.
 * **Financial Tornado Sensitivity:** Real-time manipulation of CAPEX/OPEX inputs to visualize IRR and NPV impacts instantly.
@@ -52,9 +55,11 @@ The unrestricted premium version of the software is actively utilized for utilit
 
 ## 🔮 In Active Development & Upcoming Features
 We are currently expanding the private engine's backend to include advanced capabilities:
-* **AI PPA Price Forecasting:** Machine learning models trained on historical European energy markets to predict long-term Power Purchase Agreement rates.
-* **Neural Yield Prediction:** Replacing static base irradiance models with dynamic neural network yield predictions that account for micro-climate shifts and extreme weather events.
-* **User Profiles & Simulation History Database:** SQLite-backed repository allowing engineers to log past simulation results and perform side-by-side comparative analysis between historical runs.
+* **One-Click Executive Procurement PDF Export (Phase 2):** Generates formal 2-page C-Suite Procurement Briefing PDF reports.
+* **Custom EPD & Vendor Data Upload (Phase 3):** Enables "Bring Your Own Data" CSV/Excel uploading for vendor quotes.
+* **8,760-Hour Irradiance Profiles (Phase 4):** Vectorized hourly solar profiles to evaluate diurnal weather shifts and Time-of-Use PPA tariffs.
+* **Battery Storage (BESS) LCA Integration (Phase 5):** Complete Hybrid Solar + Storage optimizer evaluating LCOE/LCOS and $GWP_{BESS}$ embodied carbon.
+* **AI Predictive Integration:** Machine Learning models to forecast yield degradation and predict long-term financial impacts based on local climate data.
 
 ## Developer Contact
 For business inquiries, access to the full premium software, or to discuss the mathematical implementation of the MCDA and Life Cycle Assessment tracking, please contact the developer:
