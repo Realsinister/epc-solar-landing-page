@@ -1,6 +1,6 @@
 # EPC Solar Engine
 
-![EPC Solar Engine](assets/home_page.png)
+![EPC Solar Engine](assets/hero_dashboard.png)
 
 Welcome to the official repository for the **EPC Solar Engine** — a next-generation PV Module Multi-Criteria Decision Analysis (MCDA) and Executive Financial Optimizer built as a standalone desktop library for utility-scale solar EPCs.
 
@@ -41,8 +41,11 @@ While the proprietary math is hidden, the engine is built upon rigorous, real-wo
 
 ---
 
-## 🔒 Full-Fledged Premium Features (Private)
+## 🔒 Full-Fledged Premium Features (Private Engine)
 The unrestricted premium version of the software is actively utilized for utility-scale project modeling. Its full capabilities include:
+* **1-Click Executive PDF Export (Phase 2):** Generates formal 2-page C-Suite Procurement Briefing PDF reports equipped with project parameters, top-3 winner comparison matrices, LCA carbon footprint stacks, and automated executive pitch defenses.
+* **Custom EPD & Vendor Data Upload (Phase 3):** Enables "Bring Your Own Data" CSV/Excel uploading for vendor quotes.
+* **Multi-Block Hybrid Deployment Strategy:** Intelligently pairs primary LCOE leader modules with secondary carbon-offset modules across inverter blocks while maintaining strict 100% MPPT & string uniformity.
 * **Interactive Pareto Trade-Off Frontier (Phase 1):** Interactive 2D scatter surface plotting System LCOE (€/MWh) vs System Embodied Carbon (kgCO2e/kWp) with TOPSIS-weighted bubble scaling. Clicking any data point instantly focuses the Deep-Dive Analytics on that panel.
 * **Inverter Database & BOS Configurator:** Real-world inverter dataset (Sungrow, SMA, Huawei, SolarEdge) with dynamic DC/AC ratio clipping, BOS racking/cabling carbon accounting, and Year 15 inverter replacement CAPEX modeling (-10% EoL credit).
 * **SQLite Simulation History & Comparison:** Local, privacy-first SQLite repository (`sim_history.db`) logging simulation runs with a dedicated side-by-side comparative dashboard evaluating inputs, winning panels, carbon footprints, and financial metrics.
@@ -55,8 +58,6 @@ The unrestricted premium version of the software is actively utilized for utilit
 
 ## 🔮 In Active Development & Upcoming Features
 We are currently expanding the private engine's backend to include advanced capabilities:
-* **One-Click Executive Procurement PDF Export (Phase 2):** Generates formal 2-page C-Suite Procurement Briefing PDF reports.
-* **Custom EPD & Vendor Data Upload (Phase 3):** Enables "Bring Your Own Data" CSV/Excel uploading for vendor quotes.
 * **8,760-Hour Irradiance Profiles (Phase 4):** Vectorized hourly solar profiles to evaluate diurnal weather shifts and Time-of-Use PPA tariffs.
 * **Battery Storage (BESS) LCA Integration (Phase 5):** Complete Hybrid Solar + Storage optimizer evaluating LCOE/LCOS and $GWP_{BESS}$ embodied carbon.
 * **AI Predictive Integration:** Machine Learning models to forecast yield degradation and predict long-term financial impacts based on local climate data.
