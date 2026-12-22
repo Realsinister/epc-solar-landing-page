@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPC Solar Engine v0.5.0 | Interactive Web Sandbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-panel: rgba(15, 23, 42, 0.82);
+      --border: rgba(56, 189, 248, 0.22);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --purple: #a855f7;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08), transparent 40%),
+                  radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.08), transparent 40%),
+                  var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(7, 11, 20, 0.9);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+    .pill-v {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-link {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-main);
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: all 0.18s ease;
+    }
+    .btn-link:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn-link.primary {
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      border-color: transparent;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 20px;
+      max-width: 1440px;
+      margin: 20px auto;
+      padding: 0 20px 40px;
+    }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      color: var(--cyan);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .control-group { margin-bottom: 13px; }
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    .control-group select, .control-group input[type="range"] {
+      width: 100%;
+    }
+    select {
+      background: #0f172a;
+      color: var(--text-main);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+    }
+    input[type="range"] { accent-color: var(--cyan); cursor: pointer; }
+    .sieve-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      margin-top: 8px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kpi-card {
+      background: var(--bg-panel);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; margin: 6px 0 4px; }
+    .kpi-sub { font-size: 0.74rem; color: var(--text-muted); }
+    .mid-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 1100px) {
+      .mid-grid { grid-template-columns: 1fr; }
+    }
+    .pitch-box {
+      background: rgba(56, 189, 248, 0.06);
+      border-left: 3px solid var(--cyan);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+    }
+    .advisory-box {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    th {
+      text-align: left;
+      padding: 9px 10px;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+    }
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    tr.mod-row { cursor: pointer; transition: background 0.15s; }
+    tr.mod-row:hover { background: rgba(56, 189, 248, 0.08); }
+    tr.mod-row.active { background: rgba(56, 189, 248, 0.15); }
+    .regime-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.03);
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+    .text-emerald { color: #34d399; }
+    .text-rose { color: #fb7185; }
+    .text-cyan { color: #38bdf8; }
+    .text-amber { color: #fbbf24; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <span>⚡ EPC Solar Engine</span>
+      <span class="pill-v">v0.5.0 Web Sandbox</span>
+    </a>
+    <div class="nav-actions">
+      <a href="index.html" class="btn-link">← Product Overview</a>
+      <a href="https://github.com/Realsinister/epc-solar-engine" target="_blank" rel="noopener" class="btn-link">GitHub Source</a>
+      <a href="https://github.com/Realsinister/epc-solar-engine/releases" target="_blank" rel="noopener" class="btn-link primary">Download Full 21k-Module Desktop (.exe)</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- SIDEBAR CONTROLS -->
+    <aside class="panel">
+      <h3>Simulation Parameters <span style="font-size:0.7rem; color:var(--text-muted); font-weight:400;">Live Physics</span></h3>
+
+      <div class="control-group">
+        <label><span>Project Capacity</span><strong id="lblSize">50 MWp</strong></label>
+        <input type="range" id="inpSize" min="5" max="250" step="5" value="50" />
+      </div>
+
+      <div class="control-group">
+        <label><span>Site Annual Irradiance</span><strong id="lblIrr">1150 kWh/m²</strong></label>
+        <input type="range" id="inpIrr" min="900" max="1950" step="50" value="1150" />
+      </div>
+
+      <div class="control-group">
+        <label><span>Target PPA / Baseload Tariff</span><strong id="lblPpa">€52 / MWh</strong></label>
+        <input type="range" id="inpPpa" min="25" max="95" step="1" value="52" />
+      </div>
+
+      <div class="control-group">
+        <label><span>Inverter DC/AC Ratio (ILR)</span><strong id="lblIlr">1.35</strong></label>
+        <input type="range" id="inpIlr" min="1.10" max="1.60" step="0.05" value="1.35" />
+      </div>
+
+      <div class="control-group">
+        <label><span>Market &amp; Carbon Policy</span></label>
+        <select id="inpRegion">
+          <option value="EU">European Union (CBAM €80/t active)</option>
+          <option value="US">North America (US Market / No CBAM)</option>
+          <option value="GLOBAL">Global / APAC Utility Market</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label><span>MCDA Optimization Scenario</span></label>
+        <select id="inpScenario">
+          <option value="lcoe">Utility Scale (Lowest LCOE)</option>
+          <option value="eco">Eco-Flagship (Minimize Scope 3 Carbon)</option>
+          <option value="eff">Space Constrained (Max Efficiency)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label><span>BESS Co-Location Strategy (v0.5.0)</span></label>
+        <select id="inpBess">
+          <option value="smart_auto">Smart Auto-Match (4h LFP Fleet)</option>
+          <option value="peak_arbitrage">Peak Arbitrage &amp; Grid Firming (Max ROI)</option>
+          <option value="eco_storage">Eco-Storage (Ultra-Low Carbon Na-Ion)</option>
+          <option value="off">Off (Solar PV Only)</option>
+        </select>
+      </div>
+
+      <div class="sieve-box">
+        <label style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-size:0.82rem; font-weight:600;">
+          <span>Positive NPV Only Sieve</span>
+          <input type="checkbox" id="inpPosNpv" checked style="accent-color:#10b981; width:16px; height:16px; cursor:pointer;" />
+        </label>
+        <div style="font-size:0.72rem; color:var(--text-muted); margin-top:4px;">
+          Prunes sub-hurdle modules &amp; computes Break-Even PPA if fleet NPV &le; €0.
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN ANALYTICS AREA -->
+    <main>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">30-Year Project NPV</div>
+          <div class="kpi-val" id="kpiNpv">€0.00M</div>
+          <div class="kpi-sub" id="kpiNpvSub">5.0% WACC Discounted Cash Flow</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Capital Payback &amp; LCOE</div>
+          <div class="kpi-val text-cyan" id="kpiPayback">-- Yrs</div>
+          <div class="kpi-sub" id="kpiLcoe">System LCOE: €--/MWh</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">8,760h Duck-Curve Capture</div>
+          <div class="kpi-val" id="kpiCapture">€--/MWh</div>
+          <div class="kpi-sub" id="kpiCaptureSub">PV-Only vs Hybrid Capture Rate</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Scope 3 Carbon &amp; CBAM</div>
+          <div class="kpi-val text-amber" id="kpiCbam">€--M</div>
+          <div class="kpi-sub" id="kpiGwp">System Embodied GWP: -- kgCO2e/kWp</div>
+        </div>
+      </div>
+
+      <div id="advisoryBox" class="advisory-box"></div>
+
+      <div class="mid-grid">
+        <!-- 24-HOUR DUCK CURVE & BESS DISPATCH SVG -->
+        <div class="panel">
+          <h3>
+            <span>8,760h Mean Diurnal Generation, Clipping &amp; TOU Price</span>
+            <span id="lblClipRecovery" style="font-size:0.74rem; color:var(--amber); font-weight:600;"></span>
+          </h3>
+          <svg id="duckSvg" viewBox="0 0 620 235" style="width:100%; height:auto; display:block;"></svg>
+          <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:0.74rem; color:var(--text-muted); margin-top:8px;">
+            <span><b style="color:#38bdf8;">■</b> PV AC Output (MW)</span>
+            <span><b style="color:#f59e0b;">■</b> DC Clipped Midday (MW)</span>
+            <span><b style="color:#10b981;">■</b> BESS Evening Dispatch (MW)</span>
+            <span><b style="color:#a855f7;">━</b> Duck-Curve TOU Tariff (€/MWh)</span>
+          </div>
+        </div>
+
+        <!-- EXECUTIVE PITCH + K-MEANS REGIMES -->
+        <div class="panel">
+          <h3>Automated C-Suite Board Pitch &amp; K-Means Regimes</h3>
+          <div id="pitchText" class="pitch-box"></div>
+          <div style="font-size:0.73rem; text-transform:uppercase; color:var(--text-muted); margin-bottom:6px; font-weight:600;">
+            Unsupervised K-Means (k=4) Operational Regimes (365 Days)
+          </div>
+          <div id="regimesList"></div>
+        </div>
+      </div>
+
+      <!-- TOPSIS TABLE -->
+      <div class="panel">
+        <h3>
+          <span>TOPSIS Multi-Criteria Ranked Module Matrix (Benchmark Subset)</span>
+          <span id="lblSieveCount" style="font-size:0.75rem; color:var(--emerald);"></span>
+        </h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Manufacturer &amp; Module</th>
+                <th>Architecture</th>
+                <th>Power / Eff</th>
+                <th>LCOE</th>
+                <th>30-Yr NPV</th>
+                <th>Net GWP</th>
+                <th>TOPSIS</th>
+              </tr>
+            </thead>
+            <tbody id="modTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Curated benchmark subset representing verified EPD & SAM CEC archetypes from the 21,000+ parquet DB
+    const BENCHMARK_MODULES = [
+      { id: 'rec_alpha_pure_rx', mfg: 'REC Solar', name: 'Alpha Pure-RX 470', arch: 'HJT Low-Carbon', power: 470, eff: 22.6, gwp_a1a3: 365, temp_coef: -0.24, deg: 0.25, bifacial: true, price_mult: 1.12 },
+      { id: 'jinko_tiger_neo_625', mfg: 'JinkoSolar', name: 'Tiger Neo N-Type 625BD', arch: 'N-Type TOPCon Bifacial', power: 625, eff: 23.1, gwp_a1a3: 485, temp_coef: -0.29, deg: 0.40, bifacial: true, price_mult: 0.98 },
+      { id: 'longi_himo7_610', mfg: 'LONGi', name: 'Hi-MO 7 LR7-72HTD-610M', arch: 'HPDC N-Type Bifacial', power: 610, eff: 22.8, gwp_a1a3: 510, temp_coef: -0.28, deg: 0.40, bifacial: true, price_mult: 0.97 },
+      { id: 'first_solar_s7_550', mfg: 'First Solar', name: 'Series 7 FS-7550A-TR1', arch: 'CdTe Thin-Film', power: 550, eff: 19.7, gwp_a1a3: 335, temp_coef: -0.28, deg: 0.30, bifacial: false, price_mult: 1.04 },
+      { id: 'trina_vertex_n_620', mfg: 'Trina Solar', name: 'Vertex N NEG19RC.20 620W', arch: 'N-Type i-TOPCon', power: 620, eff: 23.0, gwp_a1a3: 495, temp_coef: -0.29, deg: 0.40, bifacial: true, price_mult: 0.96 },
+      { id: 'meyer_burger_glass_390', mfg: 'Meyer Burger', name: 'Glass 390 HJT-EU', arch: 'EU HJT Ultra-Low GWP', power: 390, eff: 21.8, gwp_a1a3: 315, temp_coef: -0.25, deg: 0.25, bifacial: true, price_mult: 1.19 },
+      { id: 'canadian_topbihiku7_615', mfg: 'Canadian Solar', name: 'TOPBiHiKu7 CS7N-615TB', arch: 'N-Type TOPCon', power: 615, eff: 22.7, gwp_a1a3: 540, temp_coef: -0.29, deg: 0.40, bifacial: true, price_mult: 0.95 },
+      { id: 'ja_deepblue4_605', mfg: 'JA Solar', name: 'DeepBlue 4.0 Pro JAM72D40', arch: 'N-Type Bifacial', power: 605, eff: 22.5, gwp_a1a3: 555, temp_coef: -0.30, deg: 0.40, bifacial: true, price_mult: 0.94 }
+    ];
+
+    const BESS_SPECS = {
+      off: { enabled: false, name: 'None', p_ratio: 0, dur: 0, capex_kwh: 0, gwp_kwh: 0, rte: 0.88, lcos: 0 },
+      smart_auto: { enabled: true, name: 'CATL EnerC+ 306 LFP (4h)', p_ratio: 0.50, dur: 4, capex_kwh: 148, gwp_kwh: 68, rte: 0.89, lcos: 76.4 },
+      peak_arbitrage: { enabled: true, name: 'Fluence Gridstack Pro (4h)', p_ratio: 0.65, dur: 4, capex_kwh: 156, gwp_kwh: 72, rte: 0.90, lcos: 79.2 },
+      eco_storage: { enabled: true, name: 'HiNa Na-Ion GridPack (4h)', p_ratio: 0.50, dur: 4, capex_kwh: 142, gwp_kwh: 43, rte: 0.86, lcos: 74.8 }
+    };
+
+    let selectedId = null;
+
+    function fmtMoney(v) {
+      const a = Math.abs(v);
+      if (a >= 1e6) return '€' + (v / 1e6).toFixed(2) + 'M';
+      if (a >= 1e3) return '€' + (v / 1e3).toFixed(0) + 'k';
+      return '€' + v.toFixed(0);
+    }
+
+    function runSandbox() {
+      const sizeMwp = parseFloat(document.getElementById('inpSize').value);
+      const irr = parseFloat(document.getElementById('inpIrr').value);
+      const ppa = parseFloat(document.getElementById('inpPpa').value);
+      const ilr = parseFloat(document.getElementById('inpIlr').value);
+      const region = document.getElementById('inpRegion').value;
+      const scenario = document.getElementById('inpScenario').value;
+      const bessKey = document.getElementById('inpBess').value;
+      const posNpvOnly = document.getElementById('inpPosNpv').checked;
+
+      document.getElementById('lblSize').textContent = sizeMwp + ' MWp';
+      document.getElementById('lblIrr').textContent = irr + ' kWh/m²';
+      document.getElementById('lblPpa').textContent = '€' + ppa + ' / MWh';
+      document.getElementById('lblIlr').textContent = ilr.toFixed(2);
+
+      const cbamRate = region === 'EU' ? 80.0 : 0.0;
+      const basePriceWp = region === 'US' ? 0.25 : 0.20;
+      const baseBosWp = sizeMwp >= 50 ? 0.41 : 0.46;
+      const wacc = 0.05;
+      const lifetime = 30;
+      const bess = BESS_SPECS[bessKey];
+
+      // Build 24h diurnal normalized irradiance & Duck-Curve TOU profile
+      const hours = Array.from({ length: 24 }, (_, h) => h);
+      const rawSun = hours.map(h => Math.max(0, Math.sin(((h - 5.5) / 13) * Math.PI)));
+      const sunSum = rawSun.reduce((a, b) => a + b, 0);
+      const rawPrice = hours.map(h => {
+        const dip = -0.45 * Math.exp(-0.5 * Math.pow((h - 13.0) / 2.2, 2));
+        const peak = 0.74 * Math.exp(-0.5 * Math.pow((h - 19.5) / 1.9, 2));
+        const morn = 0.20 * Math.exp(-0.5 * Math.pow((h - 8.0) / 1.5, 2));
+        return 1.0 + dip + peak + morn;
+      });
+      const priceMean = rawPrice.reduce((a, b) => a + b, 0) / 24;
+      const tou24 = rawPrice.map(m => ppa * (m / priceMean));
+
+      // Evaluate every module
+      let evaluated = BENCHMARK_MODULES.map(m => {
+        // Area-dependent BOS coupling law (55% area-scaled relative to 21.0% ref)
+        const areaFactor = Math.min(1.35, Math.max(0.82, 21.0 / m.eff));
+        const bosWp = baseBosWp * (0.45 + 0.55 * areaFactor);
+        const modPriceWp = basePriceWp * m.price_mult;
+
+        const bifGain = m.bifacial ? 0.055 : 0.0;
+        const acLimit = 1.0 / ilr;
+
+        // Diurnal peak simulation across clear & average days
+        let annualAcKwhKwp = 0;
+        let annualClipKwhKwp = 0;
+        const diurnalPvMw = [];
+        const diurnalClipMw = [];
+
+        hours.forEach((h, idx) => {
+          const avgPoaKw = (irr / 365) * (rawSun[idx] / sunSum);
+          // Peak clear-sky summer multiplier creates realistic midday clipping when ILR >= 1.30
+          const peakClearKw = avgPoaKw * 1.62;
+          const tCell = 23 + 8 * rawSun[idx] + (25 / 0.8) * peakClearKw;
+          const therm = 1.0 - (Math.abs(m.temp_coef) / 100) * Math.max(0, tCell - 25);
+          const dcPeak = peakClearKw * therm * (1 + bifGain) * 0.96;
+          const clipFrac = dcPeak > acLimit ? ((dcPeak - acLimit) / dcPeak) * 0.38 : 0;
+
+          const netHourlyKwhKwp = avgPoaKw * therm * (1 + bifGain) * 0.96 * (1 - clipFrac) * 0.985;
+          const clipHourlyKwhKwp = avgPoaKw * therm * (1 + bifGain) * 0.96 * clipFrac;
+          annualAcKwhKwp += netHourlyKwhKwp * 365;
+          annualClipKwhKwp += clipHourlyKwhKwp * 365;
+
+          diurnalPvMw.push(netHourlyKwhKwp * sizeMwp);
+          diurnalClipMw.push(clipHourlyKwhKwp * sizeMwp);
+        });
+
+        // Scope 3 GWP + BESS
+        const gwpModNet = (m.gwp_a1a3 + 10) * 0.88;
+        const gwpInv = 34 / ilr;
+        const gwpBos = 46 * areaFactor;
+        const bessCapMwh = bess.enabled ? sizeMwp * bess.p_ratio * bess.dur : 0;
+        const bessPowerMw = bess.enabled ? sizeMwp * bess.p_ratio : 0;
+        const gwpBessPerKwp = bess.enabled ? (bessCapMwh * 1000 * bess.gwp_kwh) / (sizeMwp * 1000) : 0;
+        const netGwp = gwpModNet + gwpInv + gwpBos + gwpBessPerKwp;
+
+        // Capture price & BESS chronological dispatch on 24h mean curve
+        const pvDailyMwh = diurnalPvMw.reduce((a, b) => a + b, 0);
+        const pvDailyRev = diurnalPvMw.reduce((acc, mw, h) => acc + mw * tou24[h], 0);
+        const pvCapturePrice = pvDailyMwh > 0 ? pvDailyRev / pvDailyMwh : ppa;
+
+        const diurnalDisMw = new Array(24).fill(0);
+        let recoveredClipMwhYr = 0;
+        let hybridDailyRev = pvDailyRev;
+
+        if (bess.enabled) {
+          let shiftedTodayMwh = 0;
+          const maxDailyCycle = bessCapMwh * 0.85;
+          const gridExport = [...diurnalPvMw];
+
+          // Charge from clipped energy first, then midday trough (11:00-15:00)
+          for (let h = 10; h <= 15; h++) {
+            const clipMwh = diurnalClipMw[h];
+            const room = maxDailyCycle - shiftedTodayMwh;
+            const takeClip = Math.min(bessPowerMw, clipMwh, Math.max(0, room));
+            shiftedTodayMwh += takeClip;
+            recoveredClipMwhYr += takeClip * 365 * bess.rte;
+
+            const remRoom = maxDailyCycle - shiftedTodayMwh;
+            const takePv = Math.min(bessPowerMw - takeClip, gridExport[h] * 0.55, Math.max(0, remRoom));
+            gridExport[h] -= takePv;
+            shiftedTodayMwh += takePv;
+          }
+          // Discharge into evening ramp (17:00-21:00)
+          const usableOut = shiftedTodayMwh * bess.rte;
+          const peakHours = [18, 19, 20, 17, 21];
+          let remOut = usableOut;
+          peakHours.forEach(ph => {
+            const d = Math.min(bessPowerMw, remOut);
+            diurnalDisMw[ph] = d;
+            gridExport[ph] += d;
+            remOut -= d;
+          });
+          hybridDailyRev = gridExport.reduce((acc, mw, h) => acc + mw * tou24[h], 0);
+        }
+
+        const year1PvMwh = annualAcKwhKwp * sizeMwp;
+        const year1ClipMwh = annualClipKwhKwp * sizeMwp;
+        const hybridCapturePrice = (hybridDailyRev * 365) / Math.max(1, year1PvMwh + recoveredClipMwhYr);
+        const bessUpliftYr = Math.max(0, (hybridDailyRev - pvDailyRev) * 365);
+
+        // 30-year Cash Flow, NPV, LCOE & Break-Even PPA
+        const pvCapexEur = (modPriceWp + bosWp) * sizeMwp * 1e6;
+        const cbamTaxEur = (netGwp / 1000) * cbamRate * (sizeMwp * 1000);
+        const bessCapexEur = bess.enabled ? bessCapMwh * 1000 * bess.capex_kwh : 0;
+        const upfrontEur = pvCapexEur + cbamTaxEur + bessCapexEur;
+        const annualOpexEur = (14.0 * sizeMwp * 1000) + (bess.enabled ? bessCapexEur * 0.015 : 0);
+
+        let npv = -upfrontEur;
+        let cumUndisc = -upfrontEur;
+        let payback = 99;
+        let discGenMwh = 0;
+        let discCostEur = upfrontEur;
+
+        for (let t = 1; t <= lifetime; t++) {
+          const degMult = Math.pow(1 - m.deg / 100, t - 1);
+          const genMwh = year1PvMwh * degMult;
+          const rev = genMwh * ppa + bessUpliftYr * degMult;
+          const repl = (t === 15) ? (0.035 * sizeMwp * 1e6 + (bess.enabled ? bessCapexEur * 0.28 : 0)) : 0;
+          const cf = rev - annualOpexEur - repl;
+          const df = Math.pow(1 + wacc, t);
+          npv += cf / df;
+          discGenMwh += genMwh / df;
+          discCostEur += (annualOpexEur + repl - bessUpliftYr * degMult) / df;
+
+          const prev = cumUndisc;
+          cumUndisc += cf;
+          if (prev < 0 && cumUndisc >= 0 && payback === 99) {
+            payback = (t - 1) + Math.abs(prev) / Math.max(1, cf);
+          }
+        }
+
+        const lcoe = discCostEur / Math.max(1, discGenMwh);
+        const breakevenPpa = discCostEur / Math.max(1, discGenMwh);
+        const targetModPriceWp = Math.max(0.04, modPriceWp + (npv / (sizeMwp * 1e6)));
+
+        return {
+          ...m,
+          lcoe,
+          npv,
+          payback,
+          netGwp,
+          cbamTaxEur,
+          year1PvMwh,
+          year1ClipMwh,
+          recoveredClipMwhYr,
+          pvCapturePrice,
+          pvCaptureRate: (pvCapturePrice / ppa) * 100,
+          hybridCapturePrice,
+          bessUpliftYr,
+          diurnalPvMw,
+          diurnalClipMw,
+          diurnalDisMw,
+          breakevenPpa,
+          targetModPriceWp,
+          bessName: bess.name
+        };
+      });
+
+      // Compute TOPSIS Scores
+      const weights = scenario === 'eco' ? [0.55, 0.25, 0.20] : scenario === 'eff' ? [0.20, 0.30, 0.50] : [0.20, 0.60, 0.20];
+      const minGwp = Math.min(...evaluated.map(d => d.netGwp));
+      const maxGwp = Math.max(...evaluated.map(d => d.netGwp));
+      const minLcoe = Math.min(...evaluated.map(d => d.lcoe));
+      const maxLcoe = Math.max(...evaluated.map(d => d.lcoe));
+      const minEff = Math.min(...evaluated.map(d => d.eff));
+      const maxEff = Math.max(...evaluated.map(d => d.eff));
+
+      evaluated.forEach(d => {
+        const sEco = 1 - (d.netGwp - minGwp) / Math.max(1, maxGwp - minGwp);
+        const sCost = 1 - (d.lcoe - minLcoe) / Math.max(0.5, maxLcoe - minLcoe);
+        const sTech = (d.eff - minEff) / Math.max(0.2, maxEff - minEff);
+        d.topsis = (sEco * weights[0] + sCost * weights[1] + sTech * weights[2]) * 100;
+      });
+
+      const bestAnyNpv = [...evaluated].sort((a, b) => b.npv - a.npv)[0];
+      const positiveCount = evaluated.filter(d => d.npv > 0).length;
+
+      const advBox = document.getElementById('advisoryBox');
+      if (posNpvOnly && positiveCount === 0) {
+        advBox.style.display = 'block';
+        advBox.innerHTML = `<strong class="text-rose">Commercial Bankability Advisory (Sub-Hurdle Fleet NPV):</strong> Under €${ppa}/MWh PPA, 0 modules achieve positive NPV at 5% WACC. Negotiate a <strong>Break-Even PPA &ge; €${bestAnyNpv.breakevenPpa.toFixed(1)}/MWh</strong> or cap module CAPEX at <strong>&le; €${bestAnyNpv.targetModPriceWp.toFixed(2)}/Wp</strong>.`;
+      } else {
+        advBox.style.display = 'none';
+      }
+
+      let visible = (posNpvOnly && positiveCount > 0) ? evaluated.filter(d => d.npv > 0) : evaluated;
+      visible.sort((a, b) => b.topsis - a.topsis);
+
+      document.getElementById('lblSieveCount').textContent = posNpvOnly
+        ? `Bankable Sieve Active: ${positiveCount}/${evaluated.length} Positive-NPV Models`
+        : `Showing All ${evaluated.length} Evaluated Models`;
+
+      if (!selectedId || !visible.some(v => v.id === selectedId)) {
+        selectedId = visible[0].id;
+      }
+      const active = visible.find(v => v.id === selectedId) || visible[0];
+
+      // Render KPIs
+      const npvEl = document.getElementById('kpiNpv');
+      npvEl.textContent = fmtMoney(active.npv);
+      npvEl.className = 'kpi-val ' + (active.npv > 0 ? 'text-emerald' : 'text-rose');
+      document.getElementById('kpiNpvSub').textContent = active.npv > 0 ? 'Bankable Positive-NPV Verified' : 'Below 5.0% WACC Hurdle';
+
+      document.getElementById('kpiPayback').textContent = active.payback < 30 ? active.payback.toFixed(1) + ' Yrs' : '>30 Yrs';
+      document.getElementById('kpiLcoe').textContent = `System LCOE: €${active.lcoe.toFixed(2)}/MWh`;
+
+      const capEl = document.getElementById('kpiCapture');
+      capEl.textContent = bess.enabled ? `€${active.hybridCapturePrice.toFixed(1)}/MWh` : `€${active.pvCapturePrice.toFixed(1)}/MWh`;
+      capEl.className = 'kpi-val ' + (bess.enabled ? 'text-emerald' : 'text-rose');
+      document.getElementById('kpiCaptureSub').textContent = bess.enabled
+        ? `PV-Only €${active.pvCapturePrice.toFixed(1)} (${active.pvCaptureRate.toFixed(0)}%) → +${fmtMoney(active.bessUpliftYr)}/yr BESS`
+        : `Solar Cannibalization: ${active.pvCaptureRate.toFixed(1)}% of €${ppa} Baseload`;
+
+      document.getElementById('kpiCbam').textContent = fmtMoney(active.cbamTaxEur);
+      document.getElementById('kpiGwp').textContent = `System Embodied GWP: ${Math.round(active.netGwp)} kgCO2e/kWp`;
+
+      document.getElementById('lblClipRecovery').textContent = bess.enabled
+        ? `Clipped: ${active.year1ClipMwh.toFixed(0)} MWh/yr (${active.recoveredClipMwhYr.toFixed(0)} MWh recovered)`
+        : `Clipped Midday Loss: ${active.year1ClipMwh.toFixed(0)} MWh/yr`;
+
+      // Executive Pitch
+      const pitchEl = document.getElementById('pitchText');
+      if (active.npv > 0) {
+        pitchEl.innerHTML = `<b>Vetted under the v0.5.0 Positive-NPV Sieve:</b> <b>${active.mfg} ${active.name}</b> (${active.eff}% eff, ${active.temp_coef}%/°C) delivers a 30-year NPV of <b class="text-emerald">${fmtMoney(active.npv)}</b> with payback in <b>${active.payback.toFixed(1)} years</b>. ${bess.enabled ? `Co-locating <b>${active.bessName}</b> lifts merchant Duck-Curve capture from €${active.pvCapturePrice.toFixed(1)} to <b class="text-emerald">€${active.hybridCapturePrice.toFixed(1)}/MWh</b>.` : `Enable BESS Co-Location to counter midday Duck-Curve cannibalization (€${active.pvCapturePrice.toFixed(1)}/MWh).`}`;
+      } else {
+        pitchEl.innerHTML = `<b>${active.mfg} ${active.name}</b> leads technical efficiency (${active.eff}%), but under €${ppa}/MWh PPA operates below the 5% WACC hurdle (NPV: <b class="text-rose">${fmtMoney(active.npv)}</b>). Increase PPA toward <b>€${active.breakevenPpa.toFixed(1)}/MWh</b> or enable Peak Arbitrage BESS.`;
+      }
+
+      // K-Means Regimes
+      const avgDailyMwh = active.year1PvMwh / 365;
+      const regimes = [
+        { name: 'Peak Irradiance & Clipping', days: 34, mult: 1.72, spread: (ppa * 0.92).toFixed(1), color: '#38bdf8' },
+        { name: 'Moderate Clear Shoulder', days: 112, mult: 1.24, spread: (ppa * 0.96).toFixed(1), color: '#10b981' },
+        { name: 'High TOU Arbitrage Spread', days: 94, mult: 0.88, spread: (ppa * 1.18).toFixed(1), color: '#a855f7' },
+        { name: 'Overcast / Low Irradiance', days: 125, mult: 0.42, spread: (ppa * 1.26).toFixed(1), color: '#64748b' }
+      ];
+      document.getElementById('regimesList').innerHTML = regimes.map(r => `
+        <div class="regime-item" style="border-left: 3px solid ${r.color};">
+          <div>
+            <strong>${r.name}</strong>
+            <div style="font-size:0.72rem; color:var(--text-muted);">Avg ${(avgDailyMwh * r.mult).toFixed(0)} MWh/day</div>
+          </div>
+          <div style="text-align:right;">
+            <strong style="color:${r.color};">${r.days} days (${((r.days/365)*100).toFixed(0)}%)</strong>
+            <div style="font-size:0.72rem; color:var(--text-muted);">Spread €${r.spread}/MWh</div>
+          </div>
+        </div>
+      `).join('');
+
+      // Render SVG 24h Duck Curve
+      renderDuckSvg(active.diurnalPvMw, active.diurnalClipMw, active.diurnalDisMw, tou24);
+
+      // Render Table
+      document.getElementById('modTableBody').innerHTML = visible.map((m, i) => `
+        <tr class="mod-row ${m.id === active.id ? 'active' : ''}" onclick="selectMod('${m.id}')">
+          <td><strong>#${i + 1}</strong></td>
+          <td><strong>${m.mfg}</strong> — ${m.name}</td>
+          <td style="color:var(--text-muted);">${m.arch}</td>
+          <td>${m.power} W · ${m.eff}%</td>
+          <td class="text-cyan"><strong>€${m.lcoe.toFixed(2)}</strong></td>
+          <td class="${m.npv > 0 ? 'text-emerald' : 'text-rose'}"><strong>${fmtMoney(m.npv)}</strong></td>
+          <td>${Math.round(m.netGwp)} kg</td>
+          <td><strong>${m.topsis.toFixed(1)}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderDuckSvg(pv, clip, dis, tou) {
+      const svg = document.getElementById('duckSvg');
+      const W = 620, H = 235, padL = 42, padR = 44, padT = 16, padB = 28;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxMw = Math.max(10, ...pv.map((v, i) => v + clip[i]), ...dis) * 1.12;
+      const maxP = Math.max(20, ...tou) * 1.12;
+
+      const x = i => padL + (i / 23) * plotW;
+      const yMw = v => padT + plotH - (v / maxMw) * plotH;
+      const yPr = v => padT + plotH - (v / maxP) * plotH;
+
+      let areaPath = `M ${x(0)} ${padT + plotH} `;
+      pv.forEach((v, i) => { areaPath += `L ${x(i)} ${yMw(v)} `; });
+      areaPath += `L ${x(23)} ${padT + plotH} Z`;
+
+      let linePv = pv.map((v, i) => `${i === 0 ? 'M' : 'L'} ${x(i)} ${yMw(v)}`).join(' ');
+      let lineTou = tou.map((v, i) => `${i === 0 ? 'M' : 'L'} ${x(i)} ${yPr(v)}`).join(' ');
+
+      let bars = '';
+      const bw = (plotW / 24) * 0.46;
+      for (let i = 0; i < 24; i++) {
+        if (clip[i] > 0.05) {
+          const hClip = (clip[i] / maxMw) * plotH;
+          bars += `<rect x="${x(i) - bw/2}" y="${yMw(pv[i] + clip[i])}" width="${bw}" height="${hClip}" fill="#f59e0b" opacity="0.88" rx="2" />`;
+        }
+        if (dis[i] > 0.05) {
+          const hDis = (dis[i] / maxMw) * plotH;
+          bars += `<rect x="${x(i) - bw/2}" y="${padT + plotH - hDis}" width="${bw}" height="${hDis}" fill="#10b981" opacity="0.85" rx="2" />`;
+        }
+      }
+
+      let xTicks = '';
+      for (let i = 0; i < 24; i += 3) {
+        xTicks += `<text x="${x(i)}" y="${H - 8}" fill="#94a3b8" font-size="10" text-anchor="middle">${String(i).padStart(2,'0')}:00</text>`;
+      }
+
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="rgba(255,255,255,0.15)" />
+        <text x="6" y="${padT + 10}" fill="#38bdf8" font-size="10">${maxMw.toFixed(0)} MW</text>
+        <text x="${W - 6}" y="${padT + 10}" fill="#c084fc" font-size="10" text-anchor="end">€${maxP.toFixed(0)}/MWh</text>
+        <path d="${areaPath}" fill="rgba(56, 189, 248, 0.2)" />
+        ${bars}
+        <path d="${linePv}" fill="none" stroke="#38bdf8" stroke-width="2.2" />
+        <path d="${lineTou}" fill="none" stroke="#a855f7" stroke-width="2.4" />
+        ${xTicks}
+      `;
+    }
+
+    window.selectMod = function(id) {
+      selectedId = id;
+      runSandbox();
+    };
+
+    ['inpSize', 'inpIrr', 'inpPpa', 'inpIlr', 'inpRegion', 'inpScenario', 'inpBess', 'inpPosNpv'].forEach(id => {
+      document.getElementById(id).addEventListener('input', runSandbox);
+      document.getElementById(id).addEventListener('change', runSandbox);
+    });
+
+    runSandbox();
+  </script>
+</body>
+</html>

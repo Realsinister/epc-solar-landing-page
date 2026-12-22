@@ -29,15 +29,19 @@
   <!-- Hero Section -->
   <header class="hero" id="hero">
     <div class="hero-content">
-      <div class="badge">Version 0.4.0 Release</div>
-      <h1 class="hero-title">Next-Gen PV Module MCDA &<br/>Executive Financial Engine</h1>
+      <div class="badge">Version 0.5.0 Release</div>
+      <h1 class="hero-title">Next-Gen PV Module MCDA,<br/>8,760h BESS & Financial Engine</h1>
       <p class="hero-subtitle">
-        Physics-based Multi-Criteria Decision Analysis, dynamic LCOE optimization, and real-time executive financial pitch generation for utility-scale solar EPCs.
+        Vectorized 8,760-hour chronological yield physics, BESS co-location & Duck-Curve TOU arbitrage, Positive-NPV bankability sieving, and executive procurement intelligence.
       </p>
       
-      <div class="cta-group">
-        <a href="https://github.com/Realsinister/epc-solar-engine/releases" target="_blank" rel="noopener noreferrer" class="btn-primary">
-          <span>Download EPC Solar Engine (Windows)</span>
+      <div class="cta-group" style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;">
+        <a href="sandbox.html" class="btn-primary">
+          <span>Launch Live Web Sandbox (Mac / Browser)</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        </a>
+        <a href="https://github.com/Realsinister/epc-solar-engine/releases" target="_blank" rel="noopener noreferrer" class="btn-primary" style="background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(56, 189, 248, 0.4);">
+          <span>Download v0.5.0 Desktop (.exe)</span>
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
         </a>
       </div>
@@ -88,8 +92,10 @@
           Stop wasting hours compiling technical rationale for stakeholders. The software calculates project Net Present Value (NPV), Payback Period, and CBAM Tax Risk in real time while synthetically generating a board-ready elevator pitch.
         </p>
         <ul class="feature-list">
+          <li><strong>Positive-NPV Bankability Sieve (v0.5.0):</strong> Vectorized 30-year fleet cash-flow discounting prunes non-bankable modules in &lt;10 ms and computes exact Break-Even PPA (€/MWh) &amp; target €/Wp negotiation thresholds.</li>
+          <li><strong>BESS Co-Location &amp; 8,760h Duck-Curve Arbitrage (v0.5.0):</strong> Pairs CATL, Tesla, BYD, Fluence &amp; HiNa Na-Ion storage with L3-cache-tiled 8,760-hour yield physics, inverter clipping recovery, and K-Means (k=4) weather regime clustering.</li>
           <li><strong>Area-Dependent BOS Coupling Law:</strong> Dynamically couples structural steel, piling, land lease, and DC cabling costs to module efficiency—properly rewarding high-efficiency TOPCon/HJT fleets.</li>
-          <li><strong>Regional Trade & Policy Engine:</strong> Seamlessly toggle between European Union (CBAM €80/t), North America (US / IRA), and Global/APAC markets with 4-currency conversion (€, $, £, A$).</li>
+          <li><strong>Regional Trade &amp; Policy Engine:</strong> Seamlessly toggle between European Union (CBAM €80/t), North America (US / IRA), and Global/APAC markets with 4-currency conversion (€, $, £, A$).</li>
           <li><strong>Multi-Block Hybrid Strategy:</strong> Intelligently pairs primary LCOE leader modules with secondary carbon-offset modules across inverter blocks while maintaining strict 100% MPPT & string uniformity.</li>
           <li><strong>Technology Architecture Sieve:</strong> Instant filtering across N-Type TOPCon/HJT, Bifacial Glass-Glass Fleets, Thin-Film, and Low-Carbon Certified panels.</li>
         </ul>
@@ -258,29 +264,29 @@
           <div class="roadmap-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2" ry="2"></rect><line x1="22" y1="11" x2="22" y2="13"></line></svg>
           </div>
-          <h3>1. Battery Storage (BESS) Co-Location</h3>
-          <p>Modeling AC/DC-coupled BESS (LFP vs Sodium-ion), round-trip efficiency, Levelized Cost of Storage (LCOS), and battery Scope 3 embodied carbon.</p>
+          <h3>✅ Shipped v0.5.0: BESS Co-Location &amp; LCOS</h3>
+          <p>Verified manufacturer BESS specs (LFP &amp; Sodium-ion), automated 4-hour fleet sizing, Levelized Cost of Storage (LCOS), and ISO 14040 Scope 3 battery carbon accounting.</p>
         </div>
         <div class="roadmap-card">
           <div class="roadmap-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
           </div>
-          <h3>2. 8,760-Hour Vectorized Yield & TOU Tariffs</h3>
-          <p>Hourly chronological simulation supporting TMY3/PVGIS weather files, diurnal clipping, and dynamic Time-of-Use (TOU) revenue arbitrage.</p>
+          <h3>✅ Shipped v0.5.0: 8,760-Hr Vectorized Yield &amp; TOU</h3>
+          <p>L3-cache-tiled float32 matrix simulation (34.1M hourly cells in ~460 ms), diurnal DC/AC clipping recovery, Duck-Curve capture pricing, and K-Means (k=4) regime clustering.</p>
         </div>
         <div class="roadmap-card">
           <div class="roadmap-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
           </div>
-          <h3>3. PVsyst / PAN File Export & Interoperability</h3>
-          <p>Exporting direct `.PAN` module and `.OND` inverter engineering definition files to seamlessly import optimized fleets into PVsyst and AutoCAD.</p>
+          <h3>Next (v0.5.x): AI Doc2Schema Guardrails &amp; PVGIS</h3>
+          <p>Async unstructured PDF/BOM-to-SQL extraction with deterministic physics guardrails, exact provenance citations, automated eval harnesses, and live PVGIS satellite TMY caching.</p>
         </div>
         <div class="roadmap-card">
           <div class="roadmap-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
           </div>
-          <h3>4. Bankability & Tier-1 BloombergNEF Sieve</h3>
-          <p>Integrating BloombergNEF Tier-1 manufacturing certifications, insurance warranty rating scoring, and supply chain provenance verification.</p>
+          <h3>Planned (v0.6.0): .PAN/.OND Compiler &amp; Tier-1 Sieve</h3>
+          <p>Deterministic PVsyst `.PAN`/`.OND` file serializer alongside BloombergNEF Tier-1, Altman Z-Score solvency, and PVEL reliability scorecard sieving.</p>
         </div>
       </div>
 
@@ -299,8 +305,11 @@
         <span>EPC Solar <span class="text-gradient">Engine</span></span>
       </div>
       <p class="footer-text">Built for the future of utility-scale solar.</p>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/yashjgupta/" target="_blank" rel="noopener noreferrer">Contact Developer</a>
+      <div class="footer-links" style="display:flex; gap:18px; flex-wrap:wrap; justify-content:center;">
+        <a href="sandbox.html">Live Web Sandbox (v0.5.0)</a>
+        <a href="https://github.com/Realsinister/epc-solar-engine" target="_blank" rel="noopener noreferrer">GitHub: epc-solar-engine</a>
+        <a href="https://github.com/Realsinister/ops-signal-engine" target="_blank" rel="noopener noreferrer">Companion: ops-signal-engine</a>
+        <a href="https://www.linkedin.com/in/yashjgupta/" target="_blank" rel="noopener noreferrer">Developer LinkedIn</a>
       </div>
     </div>
   </footer>
