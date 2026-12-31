@@ -103,8 +103,31 @@
     </div>
   </section>
 
-  <!-- Features Section 3: 1-Click Executive PDF Briefing Showcase -->
-  <section class="feature-section" id="pdf-export">
+  <!-- Features Section 3: 8,760-Hr Duck-Curve Capture & Unsupervised K-Means Regimes -->
+  <section class="feature-section" id="hourly-duck-curve">
+    <div class="feature-container">
+      <div class="feature-visual">
+        <img src="assets/duck_curve_kmeans_regimes.png" alt="8,760-Hour Chronological Duck-Curve Capture, Clipping &amp; Unsupervised K-Means (k=4) Operational Regimes" class="feature-image shadow-cyan" />
+      </div>
+      <div class="feature-text">
+        <div class="feature-icon-wrapper cyan">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        </div>
+        <h2 class="feature-heading">8,760-Hr Duck-Curve Capture &amp; K-Means Regimes</h2>
+        <p class="feature-description">
+          Static annual yield averages hide the exact hours where merchant solar assets lose revenue. EPC Solar Engine evaluates 34.1 million chronological hourly physics cells (3,894+ filtered modules &times; 8,760 hours) in ~460 ms to quantify midday price cannibalization, DC-to-AC inverter clipping, and diurnal storage dispatch.
+        </p>
+        <ul class="feature-list">
+          <li><strong>Merchant Duck-Curve Cannibalization:</strong> Tracks real-time PV Capture Price against Baseload Average (e.g., &euro;32.65/MWh vs. &euro;45/MWh baseload &mdash; 72.5% capture) alongside hourly inverter clipping and BESS evening peak arbitrage.</li>
+          <li><strong>Unsupervised K-Means (k=4) Operational Clustering:</strong> Pure-NumPy clustering partitions all 365 days into 4 physical and tariff spread regimes (<em>Clear-Sky High Yield</em>, <em>Moderate Shoulder Day</em>, <em>High TOU Arbitrage Spread</em>, and <em>Overcast / Low Irradiance</em>).</li>
+          <li><strong>L3-Cache-Tiled float32 Kernel:</strong> Broadcasts 256-module cache-resident tiles (&lt;8.9 MB working set) for an 11.4&times; speedup over Python loops with zero heavy ML framework dependencies.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section 4: 1-Click Executive PDF Briefing Showcase -->
+  <section class="feature-section reverse" id="pdf-export">
     <div class="feature-container">
       
       <!-- Option 2: Interactive Floating Document Mockup -->
@@ -194,8 +217,8 @@
     </div>
   </section>
 
-  <!-- Features Section 4: History & Side-by-Side Comparison -->
-  <section class="feature-section reverse" id="history-compare">
+  <!-- Features Section 5: History & Side-by-Side Comparison -->
+  <section class="feature-section" id="history-compare">
     <div class="feature-container">
       <div class="feature-visual">
         <img src="assets/simulation_history.png" alt="SQLite Simulation Run History and Comparative Dashboard" class="feature-image shadow-purple" />

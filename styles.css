@@ -265,6 +265,7 @@ body {
 
 .feature-icon-wrapper.blue { background: rgba(59, 130, 246, 0.1); color: var(--accent-blue); border: 1px solid rgba(59, 130, 246, 0.2); }
 .feature-icon-wrapper.purple { background: rgba(139, 92, 246, 0.1); color: var(--accent-purple); border: 1px solid rgba(139, 92, 246, 0.2); }
+.feature-icon-wrapper.cyan { background: rgba(6, 182, 212, 0.12); color: var(--accent-cyan); border: 1px solid rgba(6, 182, 212, 0.28); }
 
 .feature-heading {
   font-size: 2.2rem;
@@ -326,6 +327,10 @@ body {
 
 .shadow-purple {
   box-shadow: 0 20px 40px -10px rgba(139, 92, 246, 0.15);
+}
+
+.shadow-cyan {
+  box-shadow: 0 20px 40px -10px rgba(6, 182, 212, 0.18);
 }
 
 /* Tech Specs Section */
