@@ -32,7 +32,7 @@ For the full-stack decision support software platform (FastAPI, React 19, MCDA T
 
 👉 **[https://github.com/Realsinister/epc-solar-engine](https://github.com/Realsinister/epc-solar-engine)**  
 👉 **Live Browser Sandbox (`v0.5.0`):** **[https://realsinister.github.io/epc-solar-landing-page/sandbox.html](https://realsinister.github.io/epc-solar-landing-page/sandbox.html)**  
-👉 **Companion AI Ops Repo (`v0.5.0`):** **[https://github.com/Realsinister/ops-signal-engine](https://github.com/Realsinister/ops-signal-engine)**
+👉 **Root Engineering & AI Ops Hub (`v0.5.0`):** **[https://realsinister.github.io/](https://realsinister.github.io/)** (`ops-doc2schema-engine` · `ops-workflow-mcp-engine` · `ops-gridguard-engine` · `ops-signal-engine`)
 
 ---
 
